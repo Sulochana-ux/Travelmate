@@ -1,7 +1,13 @@
 import axios from 'axios';
 
+const normalizeApiBaseUrl = (raw) => {
+  const trimmed = (raw || '').trim().replace(/\/+$/, '');
+  if (!trimmed) return '';
+  return trimmed.endsWith('/api') ? trimmed : `${trimmed}/api`;
+};
+
 const resolveApiBaseUrl = () => {
-  const envUrl = import.meta.env.VITE_API_BASE_URL?.trim();
+  const envUrl = normalizeApiBaseUrl(import.meta.env.VITE_API_BASE_URL);
   if (envUrl) return envUrl;
   if (typeof window !== 'undefined') {
     const host = window.location.hostname;
