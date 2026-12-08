@@ -1,5 +1,5 @@
 import React, { Suspense, lazy, useEffect, useState } from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import { Loader2 } from 'lucide-react';
 import Navbar from './components/layout/Navbar';
 import Footer from './components/layout/Footer';
@@ -13,6 +13,14 @@ const Auth = lazy(() => import('./pages/Auth'));
 const Itinerary = lazy(() => import('./pages/Itinerary'));
 const Explore = lazy(() => import('./pages/Explore'));
 const AdminDashboard = lazy(() => import('./pages/AdminDashboard'));
+
+const ScrollToTop = () => {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+  return null;
+};
 
 const RouteFallback = () => (
   <div style={{ minHeight: '60dvh', display: 'grid', placeItems: 'center', padding: '120px 1.5rem 3rem' }}>
@@ -42,6 +50,7 @@ function App() {
 
   return (
     <Router>
+      <ScrollToTop />
       <div className="app">
         <Navbar />
         {backendStatus === 'waking' && !wakeDismissed && (
